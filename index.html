@@ -9,12 +9,12 @@
   <style>
     :root {
       color-scheme: dark;
-      --pine: #10251f;
-      --pine-light: #1b3930;
+      --pine: #350e16;
+      --pine-light: #5d1b27;
       --cream: #fff8ed;
       --muted: #e5d7c2;
-      --gold: #edc98c;
-      --rose: #e99191;
+      --gold: #ffc0c8;
+      --rose: #ff6f86;
     }
 
     * {
@@ -27,9 +27,9 @@
       margin: 0;
       overflow-x: hidden;
       background:
-        radial-gradient(ellipse at 50% 100%, rgba(123, 50, 51, .42), transparent 48%),
-        radial-gradient(ellipse at 12% 18%, rgba(60, 103, 76, .26), transparent 34%),
-        linear-gradient(145deg, #0b1a17, var(--pine) 55%, #18221c);
+        radial-gradient(ellipse at 50% 100%, rgba(210, 48, 78, .38), transparent 48%),
+        radial-gradient(ellipse at 12% 18%, rgba(245, 113, 133, .12), transparent 34%),
+        linear-gradient(145deg, #16070a, var(--pine) 55%, #281016);
       color: var(--cream);
       font-family: Georgia, "Times New Roman", serif;
     }
@@ -103,7 +103,7 @@
       overflow: hidden;
       border: 1px solid rgba(237, 201, 140, .48);
       border-radius: 24px;
-      background: linear-gradient(135deg, rgba(32, 62, 51, .96), rgba(18, 39, 33, .98) 58%, rgba(35, 48, 37, .96));
+      background: linear-gradient(135deg, rgba(91, 27, 41, .96), rgba(53, 14, 22, .98) 58%, rgba(69, 20, 31, .96));
       box-shadow: 0 30px 100px rgba(0, 0, 0, .45), inset 0 0 0 6px rgba(255, 248, 237, .025);
       animation: card-arrive .9s cubic-bezier(.2, .75, .25, 1) both;
     }
@@ -134,113 +134,57 @@
       place-items: center;
       border-right: 1px solid rgba(237, 201, 140, .18);
       background:
-        radial-gradient(ellipse at 50% 75%, rgba(205, 142, 89, .20), transparent 48%),
-        linear-gradient(180deg, rgba(10, 27, 23, .38), rgba(12, 30, 25, .08));
+        radial-gradient(circle at 50% 48%, rgba(255, 150, 165, .24), transparent 23%),
+        radial-gradient(ellipse at 50% 85%, rgba(255, 97, 126, .18), transparent 48%);
     }
 
-    .moon {
-      position: absolute;
-      top: 74px;
-      right: 43px;
-      width: 63px;
-      height: 63px;
-      border-radius: 50%;
-      background: #f1d9a9;
-      box-shadow: 0 0 25px rgba(241, 217, 169, .28), 0 0 70px rgba(241, 217, 169, .12);
-    }
-
-    .tree-scene {
+    .heart-art {
       position: relative;
-      width: 220px;
-      height: 320px;
-      margin-top: 58px;
+      width: 210px;
+      height: 190px;
+      animation: heartbeat 1.8s ease-in-out infinite;
+      filter: drop-shadow(0 18px 28px rgba(225, 43, 74, .28));
     }
 
-    .tree {
+    .heart-art::before,
+    .heart-art::after {
       position: absolute;
-      bottom: 40px;
-      left: 50%;
-      width: 0;
-      height: 0;
-      transform: translateX(-50%);
-      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .2));
+      top: 18px;
+      left: 105px;
+      width: 105px;
+      height: 168px;
+      border-radius: 105px 105px 18px 18px;
+      background: linear-gradient(145deg, #ff9bac 0%, #ed4d70 48%, #a8183c 100%);
+      content: "";
+      transform: rotate(-45deg);
+      transform-origin: 0 100%;
     }
 
-    .tree span {
+    .heart-art::after {
+      left: 0;
+      transform: rotate(45deg);
+      transform-origin: 100% 100%;
+    }
+
+    .heart-shine {
       position: absolute;
-      left: 50%;
-      width: 0;
-      height: 0;
-      transform: translateX(-50%);
-      border-right: 76px solid transparent;
-      border-bottom: 104px solid #315743;
-      border-left: 76px solid transparent;
-    }
-
-    .tree span:nth-child(1) {
-      top: -214px;
-      border-right-width: 45px;
-      border-bottom-width: 73px;
-      border-left-width: 45px;
-      border-bottom-color: #466b4e;
-    }
-
-    .tree span:nth-child(2) {
-      top: -164px;
-      border-right-width: 63px;
-      border-bottom-width: 87px;
-      border-left-width: 63px;
-      border-bottom-color: #3a624a;
-    }
-
-    .tree span:nth-child(3) {
-      top: -103px;
-    }
-
-    .tree-trunk {
-      position: absolute;
-      bottom: 10px;
-      left: calc(50% - 12px);
-      width: 24px;
-      height: 49px;
-      border-radius: 3px;
-      background: #8b5b3e;
-    }
-
-    .star {
-      position: absolute;
-      top: 20px;
-      left: 50%;
-      color: #f7d78f;
-      font-size: 30px;
-      text-shadow: 0 0 18px rgba(247, 215, 143, .75);
-      transform: translateX(-50%);
-    }
-
-    .ornament {
-      position: absolute;
-      z-index: 1;
-      width: 11px;
-      height: 11px;
+      z-index: 2;
+      top: 36px;
+      left: 49px;
+      width: 31px;
+      height: 52px;
       border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 12px rgba(237, 201, 140, .8);
+      background: rgba(255, 235, 239, .38);
+      transform: rotate(38deg);
+      filter: blur(1px);
     }
 
-    .ornament.one { top: 129px; left: 91px; }
-    .ornament.two { top: 181px; left: 139px; width: 9px; height: 9px; background: #d9877d; }
-    .ornament.three { top: 229px; left: 75px; width: 10px; height: 10px; background: #d9877d; }
-    .ornament.four { top: 253px; left: 132px; width: 8px; height: 8px; }
-
-    .snowbank {
-      position: absolute;
-      right: -20px;
-      bottom: -22px;
-      left: -20px;
-      height: 77px;
-      border-radius: 50% 50% 0 0;
-      background: linear-gradient(180deg, rgba(237, 232, 215, .82), rgba(211, 218, 198, .1));
-      filter: blur(1px);
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(.96); }
+      12% { transform: scale(1.04); }
+      24% { transform: scale(.98); }
+      36% { transform: scale(1.08); }
+      48% { transform: scale(.96); }
     }
 
     .caption {
@@ -289,8 +233,11 @@
       color: var(--cream);
       font-size: clamp(38px, 5vw, 57px);
       font-weight: 400;
-      letter-spacing: -.045em;
+      letter-spacing: 0;
       line-height: 1.08;
+      word-spacing: .02em;
+      word-break: normal;
+      overflow-wrap: normal;
     }
 
     h1 span {
@@ -409,13 +356,12 @@
         border-right: 0;
         border-bottom: 1px solid rgba(237, 201, 140, .18);
       }
-      .tree-scene {
-        height: 180px;
-        margin-top: 33px;
-        transform: scale(.57);
-        transform-origin: center top;
+      .heart-art {
+        width: 132px;
+        height: 120px;
+        transform: scale(.68);
+        animation: none;
       }
-      .moon { top: 27px; right: 22%; width: 43px; height: 43px; }
       .caption { right: 0; bottom: 17px; left: 0; font-size: 9px; text-align: center; }
       .content { padding: 35px 30px 36px; }
       .eyebrow { margin-bottom: 13px; }
@@ -441,18 +387,10 @@
   <main class="page">
     <article class="letter" aria-labelledby="title">
       <div class="illustration" aria-hidden="true">
-        <div class="moon"></div>
-        <div class="tree-scene">
-          <span class="star">✦</span>
-          <div class="tree"><span></span><span></span><span></span></div>
-          <span class="ornament one"></span>
-          <span class="ornament two"></span>
-          <span class="ornament three"></span>
-          <span class="ornament four"></span>
-          <div class="tree-trunk"></div>
-          <div class="snowbank"></div>
+        <div class="heart-art">
+          <span class="heart-shine"></span>
         </div>
-        <div class="caption">A little Christmas magic</div>
+        <div class="caption">Yêu thương trong từng nhịp thở</div>
       </div>
 
       <section class="content">
@@ -487,13 +425,14 @@
     let messageIndex = 0;
     let messageTimer;
     let snowTimer;
+    let heartTimer;
     let started = false;
 
     function createSnowflake() {
       if (snowLayer.childElementCount >= 34) return;
       const flake = document.createElement("span");
       flake.className = "snowflake";
-      flake.textContent = Math.random() > .5 ? "✦" : "❄";
+      flake.textContent = "❄";
       flake.style.left = `${Math.random() * 100}%`;
       flake.style.fontSize = `${8 + Math.random() * 12}px`;
       flake.style.opacity = `${.35 + Math.random() * .55}`;
@@ -514,12 +453,27 @@
           heart.textContent = Math.random() > .35 ? "♥" : "❤";
           heart.style.left = `${8 + Math.random() * 84}%`;
           heart.style.fontSize = `${13 + Math.random() * 17}px`;
-          heart.style.color = Math.random() > .5 ? "#edc98c" : "#e99191";
+          heart.style.color = Math.random() > .5 ? "#ff9bac" : "#ff526f";
           heart.style.setProperty("--drift", `${Math.random() * 100 - 50}px`);
           document.body.append(heart);
           window.setTimeout(() => heart.remove(), 5000);
         }, i * 250);
       }
+    }
+
+    function createAmbientHeart() {
+      if (reduceMotion.matches || document.hidden) return;
+      const heart = document.createElement("span");
+      heart.className = "floating-heart";
+      heart.setAttribute("aria-hidden", "true");
+      heart.textContent = Math.random() > .5 ? "♥" : "❤";
+      heart.style.left = `${Math.random() * 100}%`;
+      heart.style.fontSize = `${9 + Math.random() * 12}px`;
+      heart.style.color = Math.random() > .5 ? "#ff9bac" : "#ff526f";
+      heart.style.setProperty("--drift", `${Math.random() * 80 - 40}px`);
+      heart.style.animationDuration = `${4 + Math.random() * 3}s`;
+      document.body.append(heart);
+      window.setTimeout(() => heart.remove(), 7000);
     }
 
     function showNextMessage() {
@@ -552,10 +506,12 @@
     if (!reduceMotion.matches) {
       for (let i = 0; i < 12; i += 1) createSnowflake();
       snowTimer = window.setInterval(createSnowflake, 500);
+      heartTimer = window.setInterval(createAmbientHeart, 900);
     }
 
     window.addEventListener("pagehide", () => {
       window.clearInterval(snowTimer);
+      window.clearInterval(heartTimer);
       window.clearTimeout(messageTimer);
     }, { once: true });
   </script>
