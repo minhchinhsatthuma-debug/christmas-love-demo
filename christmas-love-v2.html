@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Merry Christmas, tình yêu của anh</title>
+  <style>
+    :root {
+      --wine: #8f1d34;
+      --deep: #27090f;
+      --rose: #ff8799;
+      --pink: #ffd8df;
+      --white: #fffaf6;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+    }
+
+    body {
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 50% 100%, rgba(255, 110, 137, .22), transparent 38%),
+        linear-gradient(145deg, #16070a 0%, #3b0b16 55%, #1d080d 100%);
+      color: var(--white);
+      font-family: Arial, "Helvetica Neue", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .snow {
+      position: fixed;
+      z-index: 1;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .flake {
+      position: absolute;
+      top: -30px;
+      color: #fff;
+      line-height: 1;
+      text-shadow: 0 0 8px rgba(255,255,255,.6);
+      animation: fall var(--speed) linear infinite;
+      will-change: transform;
+    }
+
+    @keyframes fall {
+      to { transform: translate3d(var(--drift), 110vh, 0) rotate(180deg); }
+    }
+
+    .page {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      min-height: 100vh;
+      place-items: center;
+      padding: 28px 16px;
+    }
+
+    .card {
+      width: min(920px, 100%);
+      min-height: 550px;
+      display: grid;
+      grid-template-columns: 38% 62%;
+      overflow: hidden;
+      border: 1px solid rgba(255, 205, 214, .32);
+      border-radius: 26px;
+      background: rgba(69, 12, 25, .94);
+      box-shadow: 0 28px 90px rgba(0, 0, 0, .42);
+    }
+
+    .art {
+      position: relative;
+      display: grid;
+      min-width: 0;
+      place-items: center;
+      overflow: hidden;
+      border-right: 1px solid rgba(255, 205, 214, .16);
+      background:
+        radial-gradient(circle at center, rgba(255, 134, 154, .24), transparent 32%),
+        linear-gradient(180deg, rgba(255,255,255,.03), rgba(0,0,0,.12));
+    }
+
+    .heart {
+      position: relative;
+      width: 150px;
+      height: 135px;
+      transform: rotate(-45deg);
+      background: linear-gradient(135deg, #ffabb9 8%, #f34e70 48%, #aa1c3b 100%);
+      border-radius: 18px 0 18px 0;
+      filter: drop-shadow(0 18px 25px rgba(160, 18, 49, .38));
+      animation: beat 1.7s ease-in-out infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: inherit;
+    }
+
+    .heart::before { top: -75px; left: 0; }
+    .heart::after { right: -75px; top: 0; }
+
+    .heart-shine {
+      position: absolute;
+      z-index: 2;
+      width: 30px;
+      height: 58px;
+      top: 218px;
+      left: calc(50% - 55px);
+      border-radius: 50%;
+      background: rgba(255, 240, 243, .32);
+      transform: rotate(22deg);
+      filter: blur(1px);
+    }
+
+    @keyframes beat {
+      0%, 100% { scale: .92; }
+      12% { scale: 1.06; }
+      24% { scale: .96; }
+      36% { scale: 1.02; }
+      55% { scale: .92; }
+    }
+
+    .art-caption {
+      position: absolute;
+      bottom: 34px;
+      margin: 0 20px;
+      color: var(--pink);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .content {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 56px 58px 52px;
+    }
+
+    .eyebrow {
+      margin-bottom: 14px;
+      color: var(--rose);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--white);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(42px, 5vw, 58px);
+      font-weight: 400;
+      line-height: 1.12;
+      text-wrap: balance;
+    }
+
+    h1 em {
+      display: block;
+      margin-top: 4px;
+      color: var(--pink);
+      font-weight: 400;
+    }
+
+    .intro {
+      max-width: 430px;
+      margin: 18px 0 0;
+      color: #efccd3;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .rule {
+      width: 100%;
+      height: 1px;
+      margin: 24px 0 20px;
+      background: linear-gradient(90deg, rgba(255,190,202,.55), transparent);
+    }
+
+    #message {
+      min-height: 112px;
+      max-width: 440px;
+      margin: 0;
+      color: var(--white);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      line-height: 1.75;
+      white-space: pre-line;
+    }
+
+    #message.show {
+      animation: reveal .55s ease both;
+    }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    button {
+      align-self: flex-start;
+      min-height: 54px;
+      margin-top: 20px;
+      padding: 0 26px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #fa7f96, #bd3452);
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(184, 37, 70, .28);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #ffd4dc;
+      outline-offset: 4px;
+    }
+
+    .fly-heart {
+      position: fixed;
+      z-index: 4;
+      bottom: -24px;
+      color: var(--rose);
+      pointer-events: none;
+      animation: rise var(--speed) ease-out forwards;
+    }
+
+    @keyframes rise {
+      15% { opacity: 1; }
+      to {
+        opacity: 0;
+        transform: translate3d(var(--drift), -105vh, 0) rotate(24deg);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .page {
+        min-height: 100svh;
+        align-content: start;
+        padding: 12px;
+      }
+
+      .card {
+        min-height: 0;
+        grid-template-columns: 1fr;
+        border-radius: 20px;
+      }
+
+      .art {
+        min-height: 170px;
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 205, 214, .16);
+      }
+
+      .heart {
+        width: 82px;
+        height: 74px;
+      }
+
+      .heart::before,
+      .heart::after {
+        width: 82px;
+        height: 82px;
+      }
+
+      .heart::before { top: -41px; }
+      .heart::after { right: -41px; }
+
+      .heart-shine {
+        top: 58px;
+        left: calc(50% - 33px);
+        width: 18px;
+        height: 34px;
+      }
+
+      .art-caption { bottom: 11px; font-size: 9px; }
+
+      .content {
+        min-height: 480px;
+        padding: 28px 24px 30px;
+      }
+
+      .eyebrow {
+        margin-bottom: 10px;
+        font-size: 10px;
+        letter-spacing: 1.4px;
+      }
+
+      h1 {
+        font-size: clamp(29px, 8.7vw, 36px);
+        line-height: 1.18;
+        letter-spacing: 0;
+        word-spacing: 0;
+      }
+
+      .intro {
+        max-width: 100%;
+        margin-top: 12px;
+        font-size: 15px;
+        line-height: 1.55;
+        letter-spacing: 0;
+        word-spacing: 0;
+      }
+
+      .rule { margin: 18px 0 14px; }
+
+      #message {
+        min-height: 118px;
+        max-width: 100%;
+        font-size: 17px;
+        line-height: 1.55;
+        letter-spacing: 0;
+        word-spacing: 0;
+        white-space: pre-line;
+        word-break: keep-all;
+        overflow-wrap: normal;
+        hyphens: none;
+      }
+
+      button {
+        min-height: 48px;
+        margin-top: 14px;
+        padding: 0 20px;
+        font-size: 12px;
+        letter-spacing: .8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .heart, .flake, .fly-heart { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+
+  <main class="page">
+    <article class="card" aria-label="Thiệp Giáng Sinh">
+      <section class="art" aria-hidden="true">
+        <div class="heart"></div>
+        <div class="heart-shine"></div>
+        <p class="art-caption">Yêu thương trong từng nhịp thở</p>
+      </section>
+
+      <section class="content">
+        <div class="eyebrow">Mùa đông · Ấm áp · Yêu thương</div>
+        <h1>Merry Christmas,<em>tình yêu của anh.</em></h1>
+        <p class="intro">Anh có một món quà nhỏ, được gói bằng tất cả yêu thương, dành riêng cho em.</p>
+        <div class="rule"></div>
+        <p id="message" aria-live="polite">Mở món quà nhé, cô gái anh thương.</p>
+        <button id="openGift" type="button">MỞ MÓN QUÀ ❤</button>
+      </section>
+    </article>
+  </main>
+
+  <script>
+    const lines = [
+      "Gửi cô gái anh yêu nhất...",
+      "Giáng sinh lại đến rồi.\nAnh chúc em luôn vui vẻ, xinh đẹp và bình an.",
+      "Mong những điều dịu dàng nhất\nsẽ luôn tìm đến cô gái của anh.",
+      "Anh không mong gì nhiều...\nChỉ mong mỗi mùa đông đều có anh bên cạnh để sưởi ấm cho em.",
+      "Cảm ơn em vì đã xuất hiện\nvà làm cuộc sống của anh đẹp hơn.",
+      "Mong chúng ta sẽ cùng nhau\nđón thật nhiều mùa Giáng sinh nữa nhé.",
+      "Merry Christmas, tình yêu của anh!\nAnh yêu em."
+    ];
+
+    const snow = document.querySelector(".snow");
+    const message = document.querySelector("#message");
+    const button = document.querySelector("#openGift");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let step = 0;
+    let timer = 0;
+
+    function makeSnow() {
+      if (reduced) return;
+      const flake = document.createElement("span");
+      flake.className = "flake";
+      flake.textContent = "❄";
+      flake.style.left = Math.random() * 100 + "%";
+      flake.style.fontSize = (8 + Math.random() * 13) + "px";
+      flake.style.opacity = .45 + Math.random() * .55;
+      flake.style.setProperty("--speed", (6 + Math.random() * 8) + "s");
+      flake.style.setProperty("--drift", (Math.random() * 90 - 45) + "px");
+      snow.append(flake);
+      setTimeout(() => flake.remove(), 14000);
+    }
+
+    function makeHeart() {
+      if (reduced) return;
+      const heart = document.createElement("span");
+      heart.className = "fly-heart";
+      heart.textContent = Math.random() > .5 ? "♥" : "❤";
+      heart.style.left = (Math.random() * 100) + "%";
+      heart.style.fontSize = (10 + Math.random() * 13) + "px";
+      heart.style.setProperty("--speed", (4 + Math.random() * 4) + "s");
+      heart.style.setProperty("--drift", (Math.random() * 70 - 35) + "px");
+      document.body.append(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }
+
+    function showNext() {
+      if (step >= lines.length) {
+        button.disabled = false;
+        button.textContent = "XEM LẠI";
+        return;
+      }
+
+      message.classList.remove("show");
+      void message.offsetWidth;
+      message.textContent = lines[step];
+      message.classList.add("show");
+      step += 1;
+      timer = setTimeout(showNext, 2600);
+    }
+
+    button.addEventListener("click", () => {
+      clearTimeout(timer);
+      step = 0;
+      button.disabled = true;
+      button.textContent = "ĐANG GỬI YÊU THƯƠNG...";
+      showNext();
+
+      if (!reduced) {
+        for (let i = 0; i < 12; i++) {
+          setTimeout(makeHeart, i * 180);
+        }
+      }
+    });
+
+    if (!reduced) {
+      for (let i = 0; i < 22; i++) makeSnow();
+      setInterval(makeSnow, 650);
+      setInterval(makeHeart, 1500);
+    }
+  </script>
+</body>
+</html>
