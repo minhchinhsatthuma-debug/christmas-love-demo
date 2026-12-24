@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10251f">
+  <meta name="description" content="Một món quà Giáng sinh nhỏ dành riêng cho người anh yêu.">
+  <title>Merry Christmas, tình yêu của anh</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --pine: #10251f;
+      --pine-light: #1b3930;
+      --cream: #fff8ed;
+      --muted: #e5d7c2;
+      --gold: #edc98c;
+      --rose: #e99191;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 50% 100%, rgba(123, 50, 51, .42), transparent 48%),
+        radial-gradient(ellipse at 12% 18%, rgba(60, 103, 76, .26), transparent 34%),
+        linear-gradient(145deg, #0b1a17, var(--pine) 55%, #18221c);
+      color: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    body::before,
+    body::after {
+      position: fixed;
+      z-index: 0;
+      width: 19rem;
+      height: 19rem;
+      border: 1px solid rgba(237, 201, 140, .09);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    body::before {
+      top: -11rem;
+      left: -8rem;
+      box-shadow: 0 0 0 2.4rem rgba(237, 201, 140, .025), 0 0 0 5rem rgba(237, 201, 140, .018);
+    }
+
+    body::after {
+      right: -10rem;
+      bottom: -13rem;
+      width: 27rem;
+      height: 27rem;
+      box-shadow: 0 0 0 3rem rgba(237, 201, 140, .025);
+    }
+
+    .snow-layer {
+      position: fixed;
+      z-index: 1;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -2rem;
+      color: rgba(255, 248, 237, .82);
+      font-family: sans-serif;
+      animation: snowfall linear forwards;
+      text-shadow: 0 0 10px rgba(255, 255, 255, .55);
+      will-change: transform;
+    }
+
+    @keyframes snowfall {
+      to {
+        transform: translate3d(var(--drift), 110vh, 0) rotate(240deg);
+        opacity: .15;
+      }
+    }
+
+    .page {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      min-height: 100vh;
+      place-items: center;
+      padding: 48px 24px;
+    }
+
+    .letter {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(220px, .78fr) minmax(0, 1.22fr);
+      width: min(900px, 100%);
+      min-height: 520px;
+      overflow: hidden;
+      border: 1px solid rgba(237, 201, 140, .48);
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(32, 62, 51, .96), rgba(18, 39, 33, .98) 58%, rgba(35, 48, 37, .96));
+      box-shadow: 0 30px 100px rgba(0, 0, 0, .45), inset 0 0 0 6px rgba(255, 248, 237, .025);
+      animation: card-arrive .9s cubic-bezier(.2, .75, .25, 1) both;
+    }
+
+    .letter::before {
+      position: absolute;
+      z-index: 0;
+      top: 18px;
+      right: 18px;
+      bottom: 18px;
+      left: 18px;
+      border: 1px solid rgba(237, 201, 140, .12);
+      border-radius: 15px;
+      content: "";
+      pointer-events: none;
+    }
+
+    @keyframes card-arrive {
+      from { opacity: 0; transform: translateY(18px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .illustration {
+      position: relative;
+      display: grid;
+      min-height: 100%;
+      overflow: hidden;
+      place-items: center;
+      border-right: 1px solid rgba(237, 201, 140, .18);
+      background:
+        radial-gradient(ellipse at 50% 75%, rgba(205, 142, 89, .20), transparent 48%),
+        linear-gradient(180deg, rgba(10, 27, 23, .38), rgba(12, 30, 25, .08));
+    }
+
+    .moon {
+      position: absolute;
+      top: 74px;
+      right: 43px;
+      width: 63px;
+      height: 63px;
+      border-radius: 50%;
+      background: #f1d9a9;
+      box-shadow: 0 0 25px rgba(241, 217, 169, .28), 0 0 70px rgba(241, 217, 169, .12);
+    }
+
+    .tree-scene {
+      position: relative;
+      width: 220px;
+      height: 320px;
+      margin-top: 58px;
+    }
+
+    .tree {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      width: 0;
+      height: 0;
+      transform: translateX(-50%);
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .2));
+    }
+
+    .tree span {
+      position: absolute;
+      left: 50%;
+      width: 0;
+      height: 0;
+      transform: translateX(-50%);
+      border-right: 76px solid transparent;
+      border-bottom: 104px solid #315743;
+      border-left: 76px solid transparent;
+    }
+
+    .tree span:nth-child(1) {
+      top: -214px;
+      border-right-width: 45px;
+      border-bottom-width: 73px;
+      border-left-width: 45px;
+      border-bottom-color: #466b4e;
+    }
+
+    .tree span:nth-child(2) {
+      top: -164px;
+      border-right-width: 63px;
+      border-bottom-width: 87px;
+      border-left-width: 63px;
+      border-bottom-color: #3a624a;
+    }
+
+    .tree span:nth-child(3) {
+      top: -103px;
+    }
+
+    .tree-trunk {
+      position: absolute;
+      bottom: 10px;
+      left: calc(50% - 12px);
+      width: 24px;
+      height: 49px;
+      border-radius: 3px;
+      background: #8b5b3e;
+    }
+
+    .star {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      color: #f7d78f;
+      font-size: 30px;
+      text-shadow: 0 0 18px rgba(247, 215, 143, .75);
+      transform: translateX(-50%);
+    }
+
+    .ornament {
+      position: absolute;
+      z-index: 1;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px rgba(237, 201, 140, .8);
+    }
+
+    .ornament.one { top: 129px; left: 91px; }
+    .ornament.two { top: 181px; left: 139px; width: 9px; height: 9px; background: #d9877d; }
+    .ornament.three { top: 229px; left: 75px; width: 10px; height: 10px; background: #d9877d; }
+    .ornament.four { top: 253px; left: 132px; width: 8px; height: 8px; }
+
+    .snowbank {
+      position: absolute;
+      right: -20px;
+      bottom: -22px;
+      left: -20px;
+      height: 77px;
+      border-radius: 50% 50% 0 0;
+      background: linear-gradient(180deg, rgba(237, 232, 215, .82), rgba(211, 218, 198, .1));
+      filter: blur(1px);
+    }
+
+    .caption {
+      position: absolute;
+      bottom: 40px;
+      z-index: 2;
+      color: rgba(255, 248, 237, .73);
+      font-size: 11px;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 66px clamp(30px, 6vw, 66px) 58px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--gold);
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+      content: "";
+    }
+
+    h1 {
+      max-width: 460px;
+      margin: 0;
+      color: var(--cream);
+      font-size: clamp(38px, 5vw, 57px);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: 1.08;
+    }
+
+    h1 span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .intro {
+      max-width: 400px;
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .divider {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      gap: 12px;
+      margin: 27px 0 22px;
+      color: var(--gold);
+      font-size: 12px;
+    }
+
+    .divider::before,
+    .divider::after {
+      height: 1px;
+      flex: 1;
+      background: rgba(237, 201, 140, .22);
+      content: "";
+    }
+
+    #message {
+      min-height: 115px;
+      max-width: 420px;
+      color: var(--cream);
+      font-size: clamp(18px, 2.1vw, 21px);
+      line-height: 1.75;
+      white-space: pre-line;
+    }
+
+    #message.is-visible {
+      animation: message-in .65s ease both;
+    }
+
+    @keyframes message-in {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .actions {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      gap: 16px;
+      margin-top: 21px;
+    }
+
+    button {
+      min-height: 50px;
+      padding: 0 25px;
+      border: 1px solid rgba(255, 239, 213, .25);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #d99375, #bb665e);
+      box-shadow: 0 8px 25px rgba(143, 65, 58, .24), inset 0 1px rgba(255, 255, 255, .22);
+      color: white;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+
+    button:hover {
+      box-shadow: 0 12px 30px rgba(143, 65, 58, .38), inset 0 1px rgba(255, 255, 255, .22);
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .hint {
+      color: rgba(229, 215, 194, .66);
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: .03em;
+    }
+
+    .floating-heart {
+      position: fixed;
+      z-index: 3;
+      bottom: -30px;
+      pointer-events: none;
+      animation: heart-rise 4.8s ease-out forwards;
+    }
+
+    @keyframes heart-rise {
+      20% { opacity: .95; }
+      to { opacity: 0; transform: translate3d(var(--drift), -105vh, 0) rotate(28deg); }
+    }
+
+    @media (max-width: 640px) {
+      .page { padding: 22px 15px; }
+      .letter {
+        grid-template-columns: 1fr;
+        min-height: 0;
+        border-radius: 20px;
+      }
+      .illustration {
+        min-height: 185px;
+        border-right: 0;
+        border-bottom: 1px solid rgba(237, 201, 140, .18);
+      }
+      .tree-scene {
+        height: 180px;
+        margin-top: 33px;
+        transform: scale(.57);
+        transform-origin: center top;
+      }
+      .moon { top: 27px; right: 22%; width: 43px; height: 43px; }
+      .caption { right: 0; bottom: 17px; left: 0; font-size: 9px; text-align: center; }
+      .content { padding: 35px 30px 36px; }
+      .eyebrow { margin-bottom: 13px; }
+      h1 { font-size: clamp(36px, 10vw, 47px); }
+      .intro { margin-top: 14px; font-size: 15px; }
+      .divider { margin: 19px 0 14px; }
+      #message { min-height: 105px; font-size: 18px; }
+      .actions { align-items: flex-start; flex-direction: column; gap: 12px; margin-top: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow-layer" aria-hidden="true"></div>
+  <main class="page">
+    <article class="letter" aria-labelledby="title">
+      <div class="illustration" aria-hidden="true">
+        <div class="moon"></div>
+        <div class="tree-scene">
+          <span class="star">✦</span>
+          <div class="tree"><span></span><span></span><span></span></div>
+          <span class="ornament one"></span>
+          <span class="ornament two"></span>
+          <span class="ornament three"></span>
+          <span class="ornament four"></span>
+          <div class="tree-trunk"></div>
+          <div class="snowbank"></div>
+        </div>
+        <div class="caption">A little Christmas magic</div>
+      </div>
+
+      <section class="content">
+        <div class="eyebrow">Mùa đông · Ấm áp · Yêu thương</div>
+        <h1 id="title">Merry Christmas,<br><span>tình yêu của anh.</span></h1>
+        <p class="intro">Anh có một món quà nhỏ, được gói bằng tất cả yêu thương, dành riêng cho em.</p>
+        <div class="divider" aria-hidden="true">✦</div>
+        <p id="message" aria-live="polite">Mở món quà nhé, cô gái anh thương. ❤️</p>
+        <div class="actions">
+          <button id="start" type="button">MỞ MÓN QUÀ <span aria-hidden="true">♡</span></button>
+          <span class="hint">Dành riêng cho em thôi</span>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <script>
+    const messages = [
+      "Gửi cô gái anh yêu nhất... ❤️",
+      "Giáng sinh lại đến rồi.\nAnh chúc em luôn vui vẻ, xinh đẹp và bình an.",
+      "Mong những điều dịu dàng nhất\nsẽ luôn tìm đến cô gái của anh.",
+      "Anh không mong gì nhiều...\nChỉ mong mùa đông nào cũng có anh bên cạnh để sưởi ấm cho em.",
+      "Cảm ơn em vì đã xuất hiện\nvà làm cuộc sống của anh đẹp hơn.",
+      "Mong chúng ta sẽ cùng nhau\nđón thật nhiều mùa Giáng sinh nữa nhé! ❤️",
+      "Merry Christmas, tình yêu của anh! 🎄\nAnh yêu em. ❤️"
+    ];
+
+    const snowLayer = document.querySelector(".snow-layer");
+    const messageBox = document.querySelector("#message");
+    const startButton = document.querySelector("#start");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let messageIndex = 0;
+    let messageTimer;
+    let snowTimer;
+    let started = false;
+
+    function createSnowflake() {
+      if (snowLayer.childElementCount >= 34) return;
+      const flake = document.createElement("span");
+      flake.className = "snowflake";
+      flake.textContent = Math.random() > .5 ? "✦" : "❄";
+      flake.style.left = `${Math.random() * 100}%`;
+      flake.style.fontSize = `${8 + Math.random() * 12}px`;
+      flake.style.opacity = `${.35 + Math.random() * .55}`;
+      flake.style.setProperty("--drift", `${Math.random() * 110 - 55}px`);
+      const duration = 7 + Math.random() * 7;
+      flake.style.animationDuration = `${duration}s`;
+      snowLayer.append(flake);
+      window.setTimeout(() => flake.remove(), duration * 1000);
+    }
+
+    function createHearts() {
+      if (reduceMotion.matches) return;
+      for (let i = 0; i < 9; i += 1) {
+        window.setTimeout(() => {
+          const heart = document.createElement("span");
+          heart.className = "floating-heart";
+          heart.setAttribute("aria-hidden", "true");
+          heart.textContent = Math.random() > .35 ? "♥" : "❤";
+          heart.style.left = `${8 + Math.random() * 84}%`;
+          heart.style.fontSize = `${13 + Math.random() * 17}px`;
+          heart.style.color = Math.random() > .5 ? "#edc98c" : "#e99191";
+          heart.style.setProperty("--drift", `${Math.random() * 100 - 50}px`);
+          document.body.append(heart);
+          window.setTimeout(() => heart.remove(), 5000);
+        }, i * 250);
+      }
+    }
+
+    function showNextMessage() {
+      if (messageIndex >= messages.length) {
+        startButton.textContent = "ĐỌC LẠI LỜI CHÚC  ↻";
+        startButton.disabled = false;
+        return;
+      }
+
+      messageBox.classList.remove("is-visible");
+      void messageBox.offsetWidth;
+      messageBox.textContent = messages[messageIndex];
+      messageBox.classList.add("is-visible");
+      messageIndex += 1;
+      messageTimer = window.setTimeout(showNextMessage, 2600);
+    }
+
+    startButton.addEventListener("click", () => {
+      if (started) {
+        window.clearTimeout(messageTimer);
+        messageIndex = 0;
+      }
+      started = true;
+      startButton.disabled = true;
+      startButton.textContent = "GỬI EM YÊU THƯƠNG…";
+      createHearts();
+      showNextMessage();
+    });
+
+    if (!reduceMotion.matches) {
+      for (let i = 0; i < 12; i += 1) createSnowflake();
+      snowTimer = window.setInterval(createSnowflake, 500);
+    }
+
+    window.addEventListener("pagehide", () => {
+      window.clearInterval(snowTimer);
+      window.clearTimeout(messageTimer);
+    }, { once: true });
+  </script>
+</body>
+</html>
