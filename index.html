@@ -1,69 +1,38 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10251f">
-  <meta name="description" content="Một món quà Giáng sinh nhỏ dành riêng cho người anh yêu.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Merry Christmas, tình yêu của anh</title>
   <style>
     :root {
-      color-scheme: dark;
-      --pine: #350e16;
-      --pine-light: #5d1b27;
-      --cream: #fff8ed;
-      --muted: #e5d7c2;
-      --gold: #ffc0c8;
-      --rose: #ff6f86;
+      --wine: #8f1d34;
+      --deep: #27090f;
+      --rose: #ff8799;
+      --pink: #ffd8df;
+      --white: #fffaf6;
     }
 
-    * {
-      box-sizing: border-box;
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
     }
 
     body {
-      min-width: 320px;
-      min-height: 100vh;
-      margin: 0;
       overflow-x: hidden;
       background:
-        radial-gradient(ellipse at 50% 100%, rgba(210, 48, 78, .38), transparent 48%),
-        radial-gradient(ellipse at 12% 18%, rgba(245, 113, 133, .12), transparent 34%),
-        linear-gradient(145deg, #16070a, var(--pine) 55%, #281016);
-      color: var(--cream);
-      font-family: "DejaVu Serif", Georgia, serif;
-      text-rendering: optimizeLegibility;
+        radial-gradient(circle at 50% 100%, rgba(255, 110, 137, .22), transparent 38%),
+        linear-gradient(145deg, #16070a 0%, #3b0b16 55%, #1d080d 100%);
+      color: var(--white);
+      font-family: Arial, "Helvetica Neue", sans-serif;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
     }
 
-    body::before,
-    body::after {
-      position: fixed;
-      z-index: 0;
-      width: 19rem;
-      height: 19rem;
-      border: 1px solid rgba(237, 201, 140, .09);
-      border-radius: 50%;
-      content: "";
-      pointer-events: none;
-    }
-
-    body::before {
-      top: -11rem;
-      left: -8rem;
-      box-shadow: 0 0 0 2.4rem rgba(237, 201, 140, .025), 0 0 0 5rem rgba(237, 201, 140, .018);
-    }
-
-    body::after {
-      right: -10rem;
-      bottom: -13rem;
-      width: 27rem;
-      height: 27rem;
-      box-shadow: 0 0 0 3rem rgba(237, 201, 140, .025);
-    }
-
-    .snow-layer {
+    .snow {
       position: fixed;
       z-index: 1;
       inset: 0;
@@ -71,21 +40,18 @@
       pointer-events: none;
     }
 
-    .snowflake {
+    .flake {
       position: absolute;
-      top: -2rem;
-      color: rgba(255, 248, 237, .82);
-      font-family: sans-serif;
-      animation: snowfall linear forwards;
-      text-shadow: 0 0 10px rgba(255, 255, 255, .55);
+      top: -30px;
+      color: #fff;
+      line-height: 1;
+      text-shadow: 0 0 8px rgba(255,255,255,.6);
+      animation: fall var(--speed) linear infinite;
       will-change: transform;
     }
 
-    @keyframes snowfall {
-      to {
-        transform: translate3d(var(--drift), 110vh, 0) rotate(240deg);
-        opacity: .15;
-      }
+    @keyframes fall {
+      to { transform: translate3d(var(--drift), 110vh, 0) rotate(180deg); }
     }
 
     .page {
@@ -94,489 +60,396 @@
       display: grid;
       min-height: 100vh;
       place-items: center;
-      padding: 48px 24px;
+      padding: 28px 16px;
     }
 
-    .letter {
+    .card {
+      width: min(920px, 100%);
+      min-height: 550px;
+      display: grid;
+      grid-template-columns: 38% 62%;
+      overflow: hidden;
+      border: 1px solid rgba(255, 205, 214, .32);
+      border-radius: 26px;
+      background: rgba(69, 12, 25, .94);
+      box-shadow: 0 28px 90px rgba(0, 0, 0, .42);
+    }
+
+    .art {
       position: relative;
       display: grid;
       min-width: 0;
-      grid-template-columns: minmax(220px, .78fr) minmax(0, 1.22fr);
-      width: min(900px, 100%);
-      min-height: 520px;
-      overflow: hidden;
-      border: 1px solid rgba(237, 201, 140, .48);
-      border-radius: 24px;
-      background: linear-gradient(135deg, rgba(91, 27, 41, .96), rgba(53, 14, 22, .98) 58%, rgba(69, 20, 31, .96));
-      box-shadow: 0 30px 100px rgba(0, 0, 0, .45), inset 0 0 0 6px rgba(255, 248, 237, .025);
-      animation: card-arrive .9s cubic-bezier(.2, .75, .25, 1) both;
-    }
-
-    .letter::before {
-      position: absolute;
-      z-index: 0;
-      top: 18px;
-      right: 18px;
-      bottom: 18px;
-      left: 18px;
-      border: 1px solid rgba(237, 201, 140, .12);
-      border-radius: 15px;
-      content: "";
-      pointer-events: none;
-    }
-
-    @keyframes card-arrive {
-      from { opacity: 0; transform: translateY(18px) scale(.985); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .illustration {
-      position: relative;
-      display: grid;
-      min-width: 0;
-      min-height: 100%;
-      overflow: hidden;
       place-items: center;
-      border-right: 1px solid rgba(237, 201, 140, .18);
+      overflow: hidden;
+      border-right: 1px solid rgba(255, 205, 214, .16);
       background:
-        radial-gradient(circle at 50% 48%, rgba(255, 150, 165, .24), transparent 23%),
-        radial-gradient(ellipse at 50% 85%, rgba(255, 97, 126, .18), transparent 48%);
+        radial-gradient(circle at center, rgba(255, 134, 154, .24), transparent 32%),
+        linear-gradient(180deg, rgba(255,255,255,.03), rgba(0,0,0,.12));
     }
 
-    .heart-art {
+    .heart {
       position: relative;
-      width: 210px;
-      height: 190px;
-      animation: heartbeat 1.8s ease-in-out infinite;
-      filter: drop-shadow(0 18px 28px rgba(225, 43, 74, .28));
-    }
-
-    .heart-art::before,
-    .heart-art::after {
-      position: absolute;
-      top: 18px;
-      left: 105px;
-      width: 105px;
-      height: 168px;
-      border-radius: 105px 105px 18px 18px;
-      background: linear-gradient(145deg, #ff9bac 0%, #ed4d70 48%, #a8183c 100%);
-      content: "";
+      width: 150px;
+      height: 135px;
       transform: rotate(-45deg);
-      transform-origin: 0 100%;
+      background: linear-gradient(135deg, #ffabb9 8%, #f34e70 48%, #aa1c3b 100%);
+      border-radius: 18px 0 18px 0;
+      filter: drop-shadow(0 18px 25px rgba(160, 18, 49, .38));
+      animation: beat 1.7s ease-in-out infinite;
     }
 
-    .heart-art::after {
-      left: 0;
-      transform: rotate(45deg);
-      transform-origin: 100% 100%;
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: inherit;
     }
+
+    .heart::before { top: -75px; left: 0; }
+    .heart::after { right: -75px; top: 0; }
 
     .heart-shine {
       position: absolute;
       z-index: 2;
-      top: 36px;
-      left: 49px;
-      width: 31px;
-      height: 52px;
+      width: 30px;
+      height: 58px;
+      top: 218px;
+      left: calc(50% - 55px);
       border-radius: 50%;
-      background: rgba(255, 235, 239, .38);
-      transform: rotate(38deg);
+      background: rgba(255, 240, 243, .32);
+      transform: rotate(22deg);
       filter: blur(1px);
     }
 
-    @keyframes heartbeat {
-      0%, 100% { transform: scale(.96); }
-      12% { transform: scale(1.04); }
-      24% { transform: scale(.98); }
-      36% { transform: scale(1.08); }
-      48% { transform: scale(.96); }
+    @keyframes beat {
+      0%, 100% { scale: .92; }
+      12% { scale: 1.06; }
+      24% { scale: .96; }
+      36% { scale: 1.02; }
+      55% { scale: .92; }
     }
 
-    .caption {
+    .art-caption {
       position: absolute;
-      bottom: 40px;
-      z-index: 2;
-      color: rgba(255, 248, 237, .73);
+      bottom: 34px;
+      margin: 0 20px;
+      color: var(--pink);
       font-size: 11px;
-      letter-spacing: .24em;
+      letter-spacing: 2px;
+      text-align: center;
       text-transform: uppercase;
     }
 
     .content {
-      position: relative;
-      z-index: 1;
-      display: flex;
       min-width: 0;
+      display: flex;
       flex-direction: column;
-      align-items: flex-start;
       justify-content: center;
-      padding: 66px clamp(30px, 6vw, 66px) 58px;
+      padding: 56px 58px 52px;
     }
 
     .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
-      color: var(--gold);
-      font-family: Arial, sans-serif;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: .22em;
+      margin-bottom: 14px;
+      color: var(--rose);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
       text-transform: uppercase;
     }
 
-    .eyebrow::before {
-      width: 24px;
-      height: 1px;
-      background: var(--gold);
-      content: "";
-    }
-
     h1 {
-      max-width: 460px;
       margin: 0;
-      color: var(--cream);
-      font-size: clamp(38px, 5vw, 57px);
+      color: var(--white);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(42px, 5vw, 58px);
       font-weight: 400;
-      letter-spacing: .008em;
-      line-height: 1.22;
-      word-spacing: .08em;
-      word-break: normal;
-      overflow-wrap: normal;
-      font-variant-ligatures: no-common-ligatures;
-      font-feature-settings: "kern" 1;
-      text-rendering: optimizeLegibility;
+      line-height: 1.12;
+      text-wrap: balance;
     }
 
-    h1 span {
-      color: var(--gold);
-      font-style: italic;
+    h1 em {
+      display: block;
+      margin-top: 4px;
+      color: var(--pink);
+      font-weight: 400;
     }
 
     .intro {
-      max-width: 400px;
-      margin: 20px 0 0;
-      color: var(--muted);
-      font-size: 16px;
-      line-height: 1.9;
-      letter-spacing: .01em;
-      word-spacing: .04em;
+      max-width: 430px;
+      margin: 18px 0 0;
+      color: #efccd3;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+      line-height: 1.7;
     }
 
-    .divider {
-      display: flex;
+    .rule {
       width: 100%;
-      align-items: center;
-      gap: 12px;
-      margin: 27px 0 22px;
-      color: var(--gold);
-      font-size: 12px;
-    }
-
-    .divider::before,
-    .divider::after {
       height: 1px;
-      flex: 1;
-      background: rgba(237, 201, 140, .22);
-      content: "";
+      margin: 24px 0 20px;
+      background: linear-gradient(90deg, rgba(255,190,202,.55), transparent);
     }
 
     #message {
-      min-height: 115px;
-      max-width: 420px;
-      color: var(--cream);
-      font-size: clamp(18px, 2.1vw, 21px);
-      line-height: 1.95;
-      letter-spacing: .01em;
-      word-spacing: .04em;
+      min-height: 112px;
+      max-width: 440px;
+      margin: 0;
+      color: var(--white);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      line-height: 1.75;
       white-space: pre-line;
     }
 
-    #message.is-visible {
-      animation: message-in .65s ease both;
+    #message.show {
+      animation: reveal .55s ease both;
     }
 
-    @keyframes message-in {
-      from { opacity: 0; transform: translateY(10px); }
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .actions {
-      display: flex;
-      width: 100%;
-      align-items: center;
-      gap: 16px;
-      margin-top: 21px;
-    }
-
     button {
-      min-height: 50px;
-      padding: 0 25px;
-      border: 1px solid rgba(255, 239, 213, .25);
+      align-self: flex-start;
+      min-height: 54px;
+      margin-top: 20px;
+      padding: 0 26px;
+      border: 1px solid rgba(255,255,255,.18);
       border-radius: 999px;
-      background: linear-gradient(135deg, #d99375, #bb665e);
-      box-shadow: 0 8px 25px rgba(143, 65, 58, .24), inset 0 1px rgba(255, 255, 255, .22);
-      color: white;
+      background: linear-gradient(135deg, #fa7f96, #bd3452);
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(184, 37, 70, .28);
       cursor: pointer;
-      font-family: Arial, sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .13em;
-      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
-    }
-
-    button:hover {
-      box-shadow: 0 12px 30px rgba(143, 65, 58, .38), inset 0 1px rgba(255, 255, 255, .22);
-      filter: brightness(1.08);
-      transform: translateY(-2px);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
     }
 
     button:focus-visible {
-      outline: 3px solid var(--gold);
+      outline: 3px solid #ffd4dc;
       outline-offset: 4px;
     }
 
-    .hint {
-      color: rgba(229, 215, 194, .66);
-      font-family: Arial, sans-serif;
-      font-size: 11px;
-      letter-spacing: .03em;
-    }
-
-    .floating-heart {
+    .fly-heart {
       position: fixed;
-      z-index: 3;
-      bottom: -30px;
+      z-index: 4;
+      bottom: -24px;
+      color: var(--rose);
       pointer-events: none;
-      animation: heart-rise 4.8s ease-out forwards;
+      animation: rise var(--speed) ease-out forwards;
     }
 
-    @keyframes heart-rise {
-      20% { opacity: .95; }
-      to { opacity: 0; transform: translate3d(var(--drift), -105vh, 0) rotate(28deg); }
-    }
-
-    @media (max-width: 640px) {
-      .page {
-        width: 100%;
-        overflow: hidden;
-        padding: 16px 12px;
+    @keyframes rise {
+      15% { opacity: 1; }
+      to {
+        opacity: 0;
+        transform: translate3d(var(--drift), -105vh, 0) rotate(24deg);
       }
-      .letter {
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
-        grid-template-columns: 1fr;
+    }
+
+    @media (max-width: 700px) {
+      .page {
+        min-height: 100svh;
+        align-content: start;
+        padding: 12px;
+      }
+
+      .card {
         min-height: 0;
+        grid-template-columns: 1fr;
         border-radius: 20px;
       }
-      .illustration {
-        width: 100%;
-        max-width: 100%;
-        min-height: 185px;
+
+      .art {
+        min-height: 170px;
         border-right: 0;
-        border-bottom: 1px solid rgba(237, 201, 140, .18);
+        border-bottom: 1px solid rgba(255, 205, 214, .16);
       }
-      .heart-art {
-        width: 132px;
-        height: 120px;
-        transform: scale(.68);
-        animation: none;
+
+      .heart {
+        width: 82px;
+        height: 74px;
       }
-      .caption { right: 0; bottom: 17px; left: 0; max-width: 100%; font-size: 9px; text-align: center; }
+
+      .heart::before,
+      .heart::after {
+        width: 82px;
+        height: 82px;
+      }
+
+      .heart::before { top: -41px; }
+      .heart::after { right: -41px; }
+
+      .heart-shine {
+        top: 58px;
+        left: calc(50% - 33px);
+        width: 18px;
+        height: 34px;
+      }
+
+      .art-caption { bottom: 11px; font-size: 9px; }
+
       .content {
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
+        min-height: 480px;
         padding: 28px 24px 30px;
       }
-      .eyebrow { margin-bottom: 13px; }
+
+      .eyebrow {
+        margin-bottom: 10px;
+        font-size: 10px;
+        letter-spacing: 1.4px;
+      }
+
       h1 {
-        max-width: 100%;
-        font-size: clamp(31px, 8.7vw, 38px);
-        letter-spacing: 0;
+        font-size: clamp(29px, 8.7vw, 36px);
         line-height: 1.18;
-        word-spacing: 0;
-        overflow-wrap: normal;
-        word-break: keep-all;
-        hyphens: none;
-      }
-      h1 span {
         letter-spacing: 0;
         word-spacing: 0;
       }
+
       .intro {
-        width: 100%;
         max-width: 100%;
         margin-top: 12px;
-        font-size: 14px;
-        line-height: 1.65;
+        font-size: 15px;
+        line-height: 1.55;
         letter-spacing: 0;
         word-spacing: 0;
-        overflow-wrap: normal;
-        word-break: keep-all;
-        hyphens: none;
       }
-      .divider { margin: 19px 0 14px; }
+
+      .rule { margin: 18px 0 14px; }
+
       #message {
-        width: 100%;
+        min-height: 118px;
         max-width: 100%;
-        min-height: 100px;
-        font-size: 16px;
-        line-height: 1.65;
+        font-size: 17px;
+        line-height: 1.55;
         letter-spacing: 0;
         word-spacing: 0;
-        overflow-wrap: normal;
-        word-break: keep-all;
-        hyphens: none;
         white-space: pre-line;
+        word-break: keep-all;
+        overflow-wrap: normal;
+        hyphens: none;
       }
-      .actions { align-items: flex-start; flex-direction: column; gap: 12px; margin-top: 16px; }
+
+      button {
+        min-height: 48px;
+        margin-top: 14px;
+        padding: 0 20px;
+        font-size: 12px;
+        letter-spacing: .8px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-      }
+      .heart, .flake, .fly-heart { animation: none; }
     }
   </style>
 </head>
 <body>
-  <div class="snow-layer" aria-hidden="true"></div>
+  <div class="snow" aria-hidden="true"></div>
+
   <main class="page">
-    <article class="letter" aria-labelledby="title">
-      <div class="illustration" aria-hidden="true">
-        <div class="heart-art">
-          <span class="heart-shine"></span>
-        </div>
-        <div class="caption">Yêu thương trong từng nhịp thở</div>
-      </div>
+    <article class="card" aria-label="Thiệp Giáng Sinh">
+      <section class="art" aria-hidden="true">
+        <div class="heart"></div>
+        <div class="heart-shine"></div>
+        <p class="art-caption">Yêu thương trong từng nhịp thở</p>
+      </section>
 
       <section class="content">
         <div class="eyebrow">Mùa đông · Ấm áp · Yêu thương</div>
-        <h1 id="title">Merry Christmas,<br><span>tình yêu của anh.</span></h1>
+        <h1>Merry Christmas,<em>tình yêu của anh.</em></h1>
         <p class="intro">Anh có một món quà nhỏ, được gói bằng tất cả yêu thương, dành riêng cho em.</p>
-        <div class="divider" aria-hidden="true">✦</div>
-        <p id="message" aria-live="polite">Mở món quà nhé, cô gái anh thương. ❤️</p>
-        <div class="actions">
-          <button id="start" type="button">MỞ MÓN QUÀ <span aria-hidden="true">♡</span></button>
-          <span class="hint">Dành riêng cho em thôi</span>
-        </div>
+        <div class="rule"></div>
+        <p id="message" aria-live="polite">Mở món quà nhé, cô gái anh thương.</p>
+        <button id="openGift" type="button">MỞ MÓN QUÀ ❤</button>
       </section>
     </article>
   </main>
 
   <script>
-    const messages = [
-      "Gửi cô gái anh yêu nhất... ❤️",
+    const lines = [
+      "Gửi cô gái anh yêu nhất...",
       "Giáng sinh lại đến rồi.\nAnh chúc em luôn vui vẻ, xinh đẹp và bình an.",
       "Mong những điều dịu dàng nhất\nsẽ luôn tìm đến cô gái của anh.",
-      "Anh không mong gì nhiều...\nChỉ mong mùa đông nào cũng có anh bên cạnh để sưởi ấm cho em.",
+      "Anh không mong gì nhiều...\nChỉ mong mỗi mùa đông đều có anh bên cạnh để sưởi ấm cho em.",
       "Cảm ơn em vì đã xuất hiện\nvà làm cuộc sống của anh đẹp hơn.",
-      "Mong chúng ta sẽ cùng nhau\nđón thật nhiều mùa Giáng sinh nữa nhé! ❤️",
-      "Merry Christmas, tình yêu của anh! 🎄\nAnh yêu em. ❤️"
+      "Mong chúng ta sẽ cùng nhau\nđón thật nhiều mùa Giáng sinh nữa nhé.",
+      "Merry Christmas, tình yêu của anh!\nAnh yêu em."
     ];
 
-    const snowLayer = document.querySelector(".snow-layer");
-    const messageBox = document.querySelector("#message");
-    const startButton = document.querySelector("#start");
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let messageIndex = 0;
-    let messageTimer;
-    let snowTimer;
-    let heartTimer;
-    let started = false;
+    const snow = document.querySelector(".snow");
+    const message = document.querySelector("#message");
+    const button = document.querySelector("#openGift");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let step = 0;
+    let timer = 0;
 
-    function createSnowflake() {
-      if (snowLayer.childElementCount >= 34) return;
+    function makeSnow() {
+      if (reduced) return;
       const flake = document.createElement("span");
-      flake.className = "snowflake";
+      flake.className = "flake";
       flake.textContent = "❄";
-      flake.style.left = `${Math.random() * 100}%`;
-      flake.style.fontSize = `${8 + Math.random() * 12}px`;
-      flake.style.opacity = `${.35 + Math.random() * .55}`;
-      flake.style.setProperty("--drift", `${Math.random() * 110 - 55}px`);
-      const duration = 7 + Math.random() * 7;
-      flake.style.animationDuration = `${duration}s`;
-      snowLayer.append(flake);
-      window.setTimeout(() => flake.remove(), duration * 1000);
+      flake.style.left = Math.random() * 100 + "%";
+      flake.style.fontSize = (8 + Math.random() * 13) + "px";
+      flake.style.opacity = .45 + Math.random() * .55;
+      flake.style.setProperty("--speed", (6 + Math.random() * 8) + "s");
+      flake.style.setProperty("--drift", (Math.random() * 90 - 45) + "px");
+      snow.append(flake);
+      setTimeout(() => flake.remove(), 14000);
     }
 
-    function createHearts() {
-      if (reduceMotion.matches) return;
-      for (let i = 0; i < 9; i += 1) {
-        window.setTimeout(() => {
-          const heart = document.createElement("span");
-          heart.className = "floating-heart";
-          heart.setAttribute("aria-hidden", "true");
-          heart.textContent = Math.random() > .35 ? "♥" : "❤";
-          heart.style.left = `${8 + Math.random() * 84}%`;
-          heart.style.fontSize = `${13 + Math.random() * 17}px`;
-          heart.style.color = Math.random() > .5 ? "#ff9bac" : "#ff526f";
-          heart.style.setProperty("--drift", `${Math.random() * 100 - 50}px`);
-          document.body.append(heart);
-          window.setTimeout(() => heart.remove(), 5000);
-        }, i * 250);
-      }
-    }
-
-    function createAmbientHeart() {
-      if (reduceMotion.matches || document.hidden) return;
+    function makeHeart() {
+      if (reduced) return;
       const heart = document.createElement("span");
-      heart.className = "floating-heart";
-      heart.setAttribute("aria-hidden", "true");
+      heart.className = "fly-heart";
       heart.textContent = Math.random() > .5 ? "♥" : "❤";
-      heart.style.left = `${Math.random() * 100}%`;
-      heart.style.fontSize = `${9 + Math.random() * 12}px`;
-      heart.style.color = Math.random() > .5 ? "#ff9bac" : "#ff526f";
-      heart.style.setProperty("--drift", `${Math.random() * 80 - 40}px`);
-      heart.style.animationDuration = `${4 + Math.random() * 3}s`;
+      heart.style.left = (Math.random() * 100) + "%";
+      heart.style.fontSize = (10 + Math.random() * 13) + "px";
+      heart.style.setProperty("--speed", (4 + Math.random() * 4) + "s");
+      heart.style.setProperty("--drift", (Math.random() * 70 - 35) + "px");
       document.body.append(heart);
-      window.setTimeout(() => heart.remove(), 7000);
+      setTimeout(() => heart.remove(), 8000);
     }
 
-    function showNextMessage() {
-      if (messageIndex >= messages.length) {
-        startButton.textContent = "ĐỌC LẠI LỜI CHÚC  ↻";
-        startButton.disabled = false;
+    function showNext() {
+      if (step >= lines.length) {
+        button.disabled = false;
+        button.textContent = "XEM LẠI";
         return;
       }
 
-      messageBox.classList.remove("is-visible");
-      void messageBox.offsetWidth;
-      messageBox.textContent = messages[messageIndex];
-      messageBox.classList.add("is-visible");
-      messageIndex += 1;
-      messageTimer = window.setTimeout(showNextMessage, 2600);
+      message.classList.remove("show");
+      void message.offsetWidth;
+      message.textContent = lines[step];
+      message.classList.add("show");
+      step += 1;
+      timer = setTimeout(showNext, 2600);
     }
 
-    startButton.addEventListener("click", () => {
-      if (started) {
-        window.clearTimeout(messageTimer);
-        messageIndex = 0;
+    button.addEventListener("click", () => {
+      clearTimeout(timer);
+      step = 0;
+      button.disabled = true;
+      button.textContent = "ĐANG GỬI YÊU THƯƠNG...";
+      showNext();
+
+      if (!reduced) {
+        for (let i = 0; i < 12; i++) {
+          setTimeout(makeHeart, i * 180);
+        }
       }
-      started = true;
-      startButton.disabled = true;
-      startButton.textContent = "GỬI EM YÊU THƯƠNG…";
-      createHearts();
-      showNextMessage();
     });
 
-    if (!reduceMotion.matches) {
-      for (let i = 0; i < 12; i += 1) createSnowflake();
-      snowTimer = window.setInterval(createSnowflake, 500);
-      heartTimer = window.setInterval(createAmbientHeart, 900);
+    if (!reduced) {
+      for (let i = 0; i < 22; i++) makeSnow();
+      setInterval(makeSnow, 650);
+      setInterval(makeHeart, 1500);
     }
-
-    window.addEventListener("pagehide", () => {
-      window.clearInterval(snowTimer);
-      window.clearInterval(heartTimer);
-      window.clearTimeout(messageTimer);
-    }, { once: true });
   </script>
 </body>
 </html>
