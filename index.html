@@ -31,7 +31,10 @@
         radial-gradient(ellipse at 12% 18%, rgba(245, 113, 133, .12), transparent 34%),
         linear-gradient(145deg, #16070a, var(--pine) 55%, #281016);
       color: var(--cream);
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: "DejaVu Serif", Georgia, serif;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     body::before,
@@ -233,11 +236,14 @@
       color: var(--cream);
       font-size: clamp(38px, 5vw, 57px);
       font-weight: 400;
-      letter-spacing: 0;
-      line-height: 1.08;
-      word-spacing: .02em;
+      letter-spacing: .008em;
+      line-height: 1.22;
+      word-spacing: .08em;
       word-break: normal;
       overflow-wrap: normal;
+      font-variant-ligatures: no-common-ligatures;
+      font-feature-settings: "kern" 1;
+      text-rendering: optimizeLegibility;
     }
 
     h1 span {
@@ -250,7 +256,9 @@
       margin: 20px 0 0;
       color: var(--muted);
       font-size: 16px;
-      line-height: 1.8;
+      line-height: 1.9;
+      letter-spacing: .01em;
+      word-spacing: .04em;
     }
 
     .divider {
@@ -276,7 +284,9 @@
       max-width: 420px;
       color: var(--cream);
       font-size: clamp(18px, 2.1vw, 21px);
-      line-height: 1.75;
+      line-height: 1.95;
+      letter-spacing: .01em;
+      word-spacing: .04em;
       white-space: pre-line;
     }
 
@@ -395,7 +405,7 @@
 
       <section class="content">
         <div class="eyebrow">Mùa đông · Ấm áp · Yêu thương</div>
-        <h1 id="title">Merry Christmas,<br><span>tình yêu của anh.</span></h1>
+        <h1 id="title">Merry Christmas,<br><span>tình&nbsp;yêu&nbsp;của&nbsp;anh.</span></h1>
         <p class="intro">Anh có một món quà nhỏ, được gói bằng tất cả yêu thương, dành riêng cho em.</p>
         <div class="divider" aria-hidden="true">✦</div>
         <p id="message" aria-live="polite">Mở món quà nhé, cô gái anh thương. ❤️</p>
