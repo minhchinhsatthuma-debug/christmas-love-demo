@@ -358,13 +358,22 @@
     }
 
     @media (max-width: 640px) {
-      .page { padding: 22px 15px; }
+      .page {
+        width: 100%;
+        overflow: hidden;
+        padding: 16px 12px;
+      }
       .letter {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
         grid-template-columns: 1fr;
         min-height: 0;
         border-radius: 20px;
       }
       .illustration {
+        width: 100%;
+        max-width: 100%;
         min-height: 185px;
         border-right: 0;
         border-bottom: 1px solid rgba(237, 201, 140, .18);
@@ -375,19 +384,54 @@
         transform: scale(.68);
         animation: none;
       }
-      .caption { right: 0; bottom: 17px; left: 0; font-size: 9px; text-align: center; }
-      .content { padding: 35px 30px 36px; }
+      .caption { right: 0; bottom: 17px; left: 0; max-width: 100%; font-size: 9px; text-align: center; }
+      .content {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 28px 24px 30px;
+      }
       .eyebrow { margin-bottom: 13px; }
       h1 {
         max-width: 100%;
-        font-size: clamp(34px, 9.5vw, 43px);
-        letter-spacing: .02em;
-        line-height: 1.25;
-        word-spacing: .12em;
+        font-size: clamp(31px, 8.7vw, 38px);
+        letter-spacing: 0;
+        line-height: 1.18;
+        word-spacing: 0;
+        overflow-wrap: normal;
+        word-break: keep-all;
+        hyphens: none;
       }
-      .intro { margin-top: 14px; font-size: 15px; }
+      h1 span {
+        letter-spacing: 0;
+        word-spacing: 0;
+      }
+      .intro {
+        width: 100%;
+        max-width: 100%;
+        margin-top: 12px;
+        font-size: 14px;
+        line-height: 1.65;
+        letter-spacing: 0;
+        word-spacing: 0;
+        overflow-wrap: normal;
+        word-break: keep-all;
+        hyphens: none;
+      }
       .divider { margin: 19px 0 14px; }
-      #message { min-height: 105px; font-size: 18px; }
+      #message {
+        width: 100%;
+        max-width: 100%;
+        min-height: 100px;
+        font-size: 16px;
+        line-height: 1.65;
+        letter-spacing: 0;
+        word-spacing: 0;
+        overflow-wrap: normal;
+        word-break: keep-all;
+        hyphens: none;
+        white-space: pre-line;
+      }
       .actions { align-items: flex-start; flex-direction: column; gap: 12px; margin-top: 16px; }
     }
 
